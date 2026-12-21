@@ -382,6 +382,7 @@ img {
   margin-bottom: 0.35rem;
 }
 .skill-level {
+  padding-right: 0.15em;
   font-size: 0.68rem;
   color: var(--text-light);
   font-style: italic;
@@ -564,6 +565,7 @@ html {
   color: var(--text-mid);
   padding-left: 0.9rem;
   position: relative;
+  text-align: left;
   line-height: 1.4;
 }
 .strengths-list li::before {
@@ -680,15 +682,29 @@ body.cursor-active .cursor-glow {
   .cv-section {
     opacity: 1;
     transform: none;
-    page-break-inside: avoid;
+  }
+  .section-title {
+    break-after: avoid;
+  }
+  .exp-header {
+    break-inside: avoid;
+    break-after: avoid;
+  }
+  .exp-bullets li {
+    break-inside: avoid;
+  }
+  .exp-bullets,
+  .exp-bullets li:first-child {
+    break-before: avoid;
   }
   .exp-item {
-    page-break-inside: avoid;
     border-left: none;
     transform: none;
     background: none;
   }
   .skill-fill {
+    width: var(--level) !important;
+    transition: none;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }

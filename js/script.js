@@ -13,6 +13,7 @@ const barObserver = new IntersectionObserver(
   { threshold: 0.3 },
 );
 skillBars.forEach(function (bar) {
+  bar.style.setProperty("--level", bar.dataset.level + "%");
   barObserver.observe(bar);
 });
 
@@ -63,9 +64,7 @@ if (cursorGlow && finePointer.matches) {
     cursorGlow.style.left = e.clientX + "px";
     cursorGlow.style.top = e.clientY + "px";
   });
-  const hoverTargets = document.querySelectorAll(
-    "a, .exp-item, .skill-item",
-  );
+  const hoverTargets = document.querySelectorAll("a, .exp-item, .skill-item");
   hoverTargets.forEach(function (el) {
     el.addEventListener("mouseenter", function () {
       cursorGlow.classList.add("cursor-hover");
